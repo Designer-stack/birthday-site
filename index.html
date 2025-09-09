@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, My Love ❤️</title>
+  <meta name="theme-color" content="#ff6b9f" />
+  <style>
+    :root{
+      --bg:#0f0a1f;
+      --pink:#ff6b9f;
+      --soft:#ffd6e7;
+      --card:#1a1233;
+      --text:#f9e9f3;
+      --gold:#ffd166;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family: 'Poppins', sans-serif;color:var(--text);background: var(--bg);transition:background 1s ease;}
+
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo .heart{font-size:22px;animation:beat 1.2s infinite}
+    @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+    .btn{appearance:none;border:none;background:linear-gradient(135deg, var(--pink), #ff3c7d);color:white;padding:10px 16px;border-radius:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 20px rgba(255,107,159,.25);transition:transform .15s ease, box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(255,107,159,.35)}
+
+    .countdown{margin-top:20px;text-align:center;font-size:20px;font-weight:600;}
+    .countdown span{color:var(--gold);font-size:24px;}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;margin-top:24px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+
+    .card{background:rgba(255,255,255,.05);border-radius:24px;padding:20px;backdrop-filter:blur(8px);}
+
+    .specialReasons{margin-top:30px;padding:20px;background:rgba(255,255,255,.05);border-radius:20px;display:none}
+    .specialReasons h2{text-align:center;margin-bottom:16px;color:var(--gold)}
+    .specialReasons ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill, minmax(220px,1fr));gap:10px}
+    .specialReasons li{background:rgba(255,255,255,.08);padding:10px;border-radius:10px}
+
+    .surprise-bg{background: radial-gradient(circle at center, #ff99c8, #ff3c7d 80%) !important;}
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <canvas class="fw" id="fw"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span class="heart">❤️</span>
+        <strong>For <span id="herName">My Love</span></strong>
+      </div>
+      <button class="btn" id="wishBtn">Surprise ✨</button>
+    </header>
+
+    <!-- Countdown -->
+    <div class="countdown">⏳ Birthday Countdown: <span id="timer"></span></div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="card">
+        <h1 class="headline">Happy Birthday (Midnight Surprise Unlocks) 🎉</h1>
+        <p class="sub">Wait for 12:00 AM magic 💖</p>
+      </div>
+    </section>
+
+    <!-- Special Reasons -->
+    <section class="specialReasons" id="specialReasons">
+      <h2>20 Reasons Why You’re Special 💝</h2>
+      <ul id="reasonsList"></ul>
+    </section>
+  </div>
+
+  <script>
+    const CONFIG = {
+      herName: 'Sonashree(Gugu)',
+      birthday: new Date(new Date().getFullYear(), 8, 10, 0, 0, 0), // Sept = 8 (0 index)
+      reasons: [
+        'Your smile lights my world', 'The way you care for me', 'Your endless support', 'Your cute anger', 'The way you look into my eyes', 'Your trust in me', 'Your voice is my peace', 'You complete my life', 'The way you hold my hand', 'Your selfless love', 'Your little surprises', 'Your honesty', 'Your hugs heal me', 'Your laughter is my song', 'Your confidence inspires me', 'The way you motivate me', 'You make me a better person', 'You’re my safe place', 'You’re my dream come true', 'You are my forever 💖'
+      ]
+    };
+
+    // Countdown
+    function updateTimer(){
+      const now = new Date();
+      const diff = CONFIG.birthday - now;
+      if(diff <= 0){
+        document.getElementById('timer').innerText = '00:00:00';
+        triggerSurprise();
+        clearInterval(int);
+        return;
+      }
+      const hrs = String(Math.floor(diff/1000/60/60)).padStart(2,'0');
+      const mins = String(Math.floor(diff/1000/60)%60).padStart(2,'0');
+      const secs = String(Math.floor(diff/1000)%60).padStart(2,'0');
+      document.getElementById('timer').innerText = `${hrs}:${mins}:${secs}`;
+    }
+    const int = setInterval(updateTimer,1000);updateTimer();
+
+    // Surprise Unlock
+    function triggerSurprise(){
+      document.body.classList.add('surprise-bg');
+      document.querySelector('.headline').innerText = `Happy Birthday, ${CONFIG.herName}! 🎂💖`;
+      document.querySelector('.sub').innerText = 'You are my everything, today & forever!';
+
+      // Show reasons
+      const ul = document.getElementById('reasonsList');
+      ul.innerHTML = CONFIG.reasons.map(r=>`<li>${r}</li>`).join('');
+      document.getElementById('specialReasons').style.display = 'block';
+
+      // Fireworks burst
+      for(let i=0;i<10;i++) setTimeout(()=>burst(innerWidth*Math.random(), innerHeight*(.2+.6*Math.random())), i*300);
+    }
+
+    // Fireworks + Hearts
+    const fw=document.getElementById('fw'),ctx=fw.getContext('2d');function size(){fw.width=innerWidth;fw.height=innerHeight}size();addEventListener('resize',size);
+    let particles=[];function burst(x,y){for(let i=0;i<80;i++){const ang=Math.random()*Math.PI*2;const spd=1+Math.random()*4;particles.push({x,y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,life:60+Math.random()*20,color:`hsl(${Math.random()*360},100%,70%)`});}}
+    function loop(){ctx.clearRect(0,0,fw.width,fw.height);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.02;p.life--;ctx.globalAlpha=Math.max(p.life/80,0);ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fillStyle=p.color;ctx.fill();});particles=particles.filter(p=>p.life>0);requestAnimationFrame(loop);}loop();
+
+    const hearts=document.getElementById('hearts');function spawnHeart(){const span=document.createElement('span');span.className='heart-float';span.style.position='absolute';span.style.left=Math.random()*100+'vw';span.style.bottom='-10vh';span.style.fontSize=14+Math.random()*22+'px';span.textContent=['💖','💗','💞','💓','❤️'][Math.floor(Math.random()*5)];span.style.animation='floatUp 6s linear forwards';span.style.opacity='.9';hearts.appendChild(span);span.addEventListener('animationend',()=>span.remove());}
+    setInterval(spawnHeart,500);
+
+    // Manual surprise button
+    document.getElementById('wishBtn').addEventListener('click', triggerSurprise);
+  </script>
+
+  <style>
+    @keyframes floatUp{to{transform:translateY(-120vh) scale(1.6);opacity:0}}
+  </style>
+</body>
+</html>
